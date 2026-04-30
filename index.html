@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grace Otieno — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #EFF6F5;
+    --ink: #0D2B28;
+    --muted: #5A7D79;
+    --accent: #1A7A6E;
+    --card-bg: #fff;
+    --border: rgba(13,43,40,0.1);
+    --section-pad: 48px 40px;
+  }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+
+  .wrap { max-width: 960px; margin: auto; padding: var(--section-pad); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 60vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding-bottom: 48px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .tag {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+    font-weight: 500;
+  }
+
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    line-height: 1.15;
+    font-weight: 600;
+    max-width: 700px;
+    margin-bottom: 20px;
+  }
+
+  .hero-sub {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .hero-sub p {
+    font-size: 15px;
+    color: var(--muted);
+    max-width: 520px;
+  }
+
+  .hero-sub .open {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(26,122,110,0.08);
+    padding: 5px 12px;
+    border-radius: 20px;
+    width: fit-content;
+  }
+
+  /* ── SECTIONS ── */
+  section { border-bottom: 1px solid var(--border); }
+  section:last-child { border-bottom: none; }
+
+  h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+
+  /* ── WHAT I DO GRID ── */
+  .what-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .what-item {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .what-item::before {
+    content: '→';
+    display: block;
+    color: var(--accent);
+    font-size: 13px;
+    margin-bottom: 6px;
+  }
+
+  /* ── WORK CARDS ── */
+  .work-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .work-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 22px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+    align-items: start;
+  }
+
+  .work-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+
+  .work-card p {
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.55;
+    margin-bottom: 4px;
+  }
+
+  .work-card p:last-child { margin-bottom: 0; }
+
+  .collab-note {
+    margin-top: 10px !important;
+    font-size: 12px !important;
+    font-weight: 500;
+    color: var(--accent) !important;
+    letter-spacing: 0.04em;
+  }
+
+  .work-tag {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    background: rgba(26,122,110,0.07);
+    padding: 3px 9px;
+    border-radius: 20px;
+    white-space: nowrap;
+    height: fit-content;
+  }
+
+  /* ── ABOUT ── */
+  .about-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    align-items: center;
+  }
+
+  .about-inner p {
+    font-size: 14.5px;
+    color: var(--muted);
+    line-height: 1.65;
+    margin-bottom: 10px;
+  }
+
+  .about-inner p:last-child { margin-bottom: 0; }
+
+  .about-stat {
+    border-left: 2px solid var(--accent);
+    padding-left: 20px;
+  }
+
+  .about-stat .big {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .about-stat .label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+  }
+
+  /* ── CONTACT ── */
+  .contact-row {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .contact-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .contact-item .label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .contact-item a, .contact-item span {
+    font-size: 14px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .contact-item a:hover { text-decoration: underline; }
+
+  @media (max-width: 680px) {
+    :root { --section-pad: 36px 20px; }
+    .what-grid { grid-template-columns: 1fr; }
+    .about-inner { grid-template-columns: 1fr; }
+    .work-card { grid-template-columns: 1fr; }
+    .work-tag { width: fit-content; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="wrap hero">
+  <div class="tag">Support & Operations</div>
+  <h1>Fixing issues across support, operations, and integrations.</h1>
+  <div class="hero-sub">
+    <p>I work in customer support and operations — handling technical issues, investigating what's going wrong, and working with engineering when deeper fixes are needed.</p>
+    <span class="open">Open to remote work</span>
+  </div>
+</div>
+
+<!-- WHAT I DO -->
+<div class="wrap">
+  <h2>What I do</h2>
+  <div class="what-grid">
+    <div class="what-item">Handle customer-reported issues across integrations, billing, and system behaviour</div>
+    <div class="what-item">Investigate problems using tools like Retool and internal data</div>
+    <div class="what-item">Fix issues where possible or clearly document and escalate</div>
+    <div class="what-item">Work with engineering by providing structured, useful context</div>
+  </div>
+</div>
+
+<!-- WORK -->
+<div class="wrap">
+  <h2>Types of work I handle</h2>
+  <div class="work-list">
+
+    <div class="work-card">
+      <div>
+        <h3>Integration issues across multiple platforms</h3>
+        <p>Worked on recurring issues where integrations were failing or not syncing correctly across tools like HubSpot, Salesforce, and Zapier.</p>
+        <p>Investigated patterns, reproduced issues, and used backend tools to understand what was happening. Shared structured findings with engineering to support faster resolution.</p>
+        <p class="collab-note">↗ Shared with Engineering and Product teams</p>
+      </div>
+      <span class="work-tag">Integrations</span>
+    </div>
+
+    <div class="work-card">
+      <div>
+        <h3>Billing and subscription issues</h3>
+        <p>Handled customer-reported billing issues involving Stripe subscriptions and invoices.</p>
+        <p>Reviewed account details, identified inconsistencies, and resolved straightforward issues while escalating complex cases with clear context.</p>
+      </div>
+      <span class="work-tag">Billing</span>
+    </div>
+
+    <div class="work-card">
+      <div>
+        <h3>Customer issues requiring escalation</h3>
+        <p>Worked on issues that couldn't be resolved immediately — API errors, connection failures, and unclear system behaviour.</p>
+        <p>Focused on gathering the right context and making issues easier for engineering to diagnose and fix.</p>
+      </div>
+      <span class="work-tag">Escalations</span>
+    </div>
+
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="wrap">
+  <h2>About</h2>
+  <div class="about-inner">
+    <div>
+      <p>I'm Grace, based in Nairobi. Most of my work starts with a customer issue and ends with a clearer path to resolution.</p>
+      <p>I focus on understanding what's actually happening, not just closing tickets. My strength is making messy issues easier to solve.</p>
+    </div>
+    <div class="about-stat">
+      <div class="big">Nairobi</div>
+      <div class="label">Based in Kenya · Remote-ready</div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="wrap">
+  <h2>Contact</h2>
+  <div class="contact-row">
+    <div class="contact-item">
+      <span class="label">Email</span>
+      <a href="mailto:otienograce1291@gmail.com">otienograce1291@gmail.com</a>
+    </div>
+    <div class="contact-item">
+      <span class="label">LinkedIn</span>
+      <a href="https://linkedin.com/in/graceotieno25" target="_blank">linkedin.com/in/graceotieno25</a>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
